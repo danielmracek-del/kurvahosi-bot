@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "kurvahosi-profiles",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "2edd8595-60ad-4094-846e-65be61d2b50d",
       "migrations_dir": "migrations"
     }
   ]
