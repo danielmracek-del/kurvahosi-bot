@@ -18,7 +18,7 @@ const insert = (table: string, values: Array<Record<string, unknown>>) => values
 });
 
 const statements = [
-  ...insert("profiles", rows("profiles")),
+  ...insert("profiles", db.prepare("SELECT guild_id,user_id,character,first_name,second_name,about,classes_json,professions_json,main_specs_json,off_specs_json,raid_wednesday,raid_sunday,raid_preparation,updated_at FROM profiles").all() as Array<Record<string, unknown>>),
   ...insert("role_mappings", rows("role_mappings")),
   ...insert("icon_mappings", rows("icon_mappings")),
 ];
