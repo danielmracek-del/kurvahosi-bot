@@ -8,7 +8,13 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "deploy:commands": "tsx src/deploy-commands.ts"
+    "deploy:commands": "tsx src/deploy-commands.ts",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "wrangler deploy",
+    "worker:d1:create": "wrangler d1 create kurvahosi-profiles",
+    "worker:d1:migrate:local": "wrangler d1 migrations apply kurvahosi-profiles --local",
+    "worker:d1:migrate:remote": "wrangler d1 migrations apply kurvahosi-profiles --remote",
+    "worker:export-sqlite": "tsx scripts/export-sqlite-to-d1.ts"
   },
   "dependencies": {
     "discord.js": "^14.21.0",
@@ -17,6 +23,7 @@
   "devDependencies": {
     "@types/node": "^22.15.30",
     "tsx": "^4.19.4",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "wrangler": "^4.0.0"
   }
 }
